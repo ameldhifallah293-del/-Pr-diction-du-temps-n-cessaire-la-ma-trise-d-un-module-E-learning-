@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prédiction - E-Learning (Mini-projet)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Prédiction du temps nécessaire (E-Learning)</h1>
+
+    <form id="predict-form" autocomplete="off">
+      <div class="row">
+        <label for="id_module">Module</label>
+        <select id="id_module" required>
+          <option value="M01">M01</option>
+          <option value="M02">M02</option>
+          <option value="M03">M03</option>
+          <option value="M04">M04</option>
+          <option value="M12" selected>M12</option>
+          <option value="M15">M15</option>
+          <option value="M20">M20</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="difficulte">Difficulté (1-5)</label>
+        <input id="difficulte" type="number" min="1" max="5" value="4" required />
+      </div>
+
+      <div class="row">
+        <label for="niveau_initial">Niveau initial (1-5)</label>
+        <input id="niveau_initial" type="number" min="1" max="5" value="3" required />
+      </div>
+
+      <div class="row">
+        <label for="heures_total">Heures total déjà passées</label>
+        <input id="heures_total" type="number" step="0.1" min="0" value="7" required />
+      </div>
+
+      <div class="row">
+        <label for="nb_sessions">Nombre de sessions</label>
+        <input id="nb_sessions" type="number" min="0" value="5" required />
+      </div>
+
+      <div class="row">
+        <label for="score_final">Score final (0-20)</label>
+        <input id="score_final" type="number" min="0" max="100" value="62" required />
+      </div>
+
+      <div class="actions">
+        <button id="submit-btn" type="submit">Prédire</button>
+        <button id="reset-btn" type="button">Remettre</button>
+      </div>
+    </form>
+
+    <section id="result" class="result hidden">
+      <h2>Résultat</h2>
+      <p id="result-value">—</p>
+      <small id="result-info"></small>
+    </section>
+
+    <section id="error" class="error hidden"></section>
+
+    <footer class="footer">
+      <p>API : <code>http://127.0.0.1:5000/predict</code></p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
